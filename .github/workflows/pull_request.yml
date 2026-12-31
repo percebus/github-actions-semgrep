@@ -15,7 +15,7 @@ permissions:
 jobs:
   github-actions-pipx:
     uses: ./.github/workflows/dependency-review.yml
-    name: github-actions-pipx
+    name: github-actions-semgrep
     permissions:
       contents: read
       pull-requests: read

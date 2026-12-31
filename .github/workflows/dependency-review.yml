@@ -60,7 +60,7 @@ jobs:
   #
   semgrep_ci:
     uses: ./.github/workflows/ci.yml
-    name: pipx
+    name: semgrep
     secrets:
       # github-actions-common/.../checkout
       ssh-private-key: ${{ secrets.ssh-private-key }}
