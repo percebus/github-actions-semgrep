@@ -1,0 +1,50 @@
+name: Test workflows/ci
+
+on:
+  workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+  queue: ${{ github.ref_name == 'main' && 'max' || 'single' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # default:
+  #   uses: ./.github/workflows/ci.yml
+
+  #
+  # # TODO? or XXX?
+  # python__matrix:
+  #   strategy:
+  #     fail-fast: false
+  #     max-parallel: 6
+  #     matrix:
+  #       python-version:
+  #         - "3.13"
+  #         # - "3.14"
+
+  #   name: python @ ${{ matrix.python-version }}
+  #   uses: ./.github/workflows/ci.yml
+  #   with:
+  #     python-version: ${{ matrix.python-version }}
+
+  #
+  config__matrix:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        config:
+          - "p/default"
+
+    name: "config: '${{ matrix.config }}'"
+    uses: ./.github/workflows/ci.yml
+    with:
+      semgrep_config: ${{ matrix.config }}
