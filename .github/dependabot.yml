@@ -2,14 +2,6 @@ version: 2
 updates:
   # Configuration for GitHub Actions
   - package-ecosystem: "github-actions"
-    directory: "/.github/actions/"
-    schedule:
-      interval: "weekly" # Options: daily, weekly, monthly
-    cooldown:
-      default-days: 7
-
-  # Configuration for GitHub Actions
-  - package-ecosystem: "github-actions"
     directory: "/.github/workflows/"
     schedule:
       interval: "weekly" # Options: daily, weekly, monthly
@@ -18,10 +10,6 @@ updates:
 
   - package-ecosystem: "pip" # See documentation for possible values
     directory: "/" # Location of package manifests
-    # exclude-paths: # XXX? do we want to maintain it?
-    #   - "python/"
-    #   - "python/**"
-    #   - "python/**/*"
     schedule:
       interval: "weekly"
     cooldown:
