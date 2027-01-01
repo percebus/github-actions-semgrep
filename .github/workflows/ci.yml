@@ -82,4 +82,4 @@ jobs:
     with:
       pip_cli_options: ${{ inputs.pip_cli_options }}
       package: ${{ inputs.package }}
-      package_cli_options: ci --config "${{ inputs.semgrep_config }}"
+      package_cli_options: ci ${{ inputs.semgrep_ci_cli_options }} --config "${{ inputs.semgrep_config }}"
