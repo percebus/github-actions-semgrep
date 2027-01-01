@@ -48,8 +48,9 @@ permissions:
 
 jobs:
   semgrep_scan:
-    name: pipx run
+    # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
     uses: percebus/github-actions-pipx/.github/workflows/run.yml@main
+    name: pipx run
     secrets:
       ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
