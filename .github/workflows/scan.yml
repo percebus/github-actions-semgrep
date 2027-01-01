@@ -22,7 +22,8 @@ on:
         type: string
         description: PyPI entry
         required: false
-        default: "semgrep==1.190.0"
+        # TODO? Pin version?
+        default: "semgrep"
 
       semgrep_config:
         type: string
@@ -64,7 +65,8 @@ on:
         type: string
         description: PyPI entry
         required: false
-        default: "semgrep==1.190.0"
+        # TODO? Pin version?
+        default: "semgrep"
 
       semgrep_config:
         type: string
@@ -76,7 +78,7 @@ on:
         type: string
         description: semgrep scan --help
         required: false
-        default: --error
+        default: --verbose --error
       # NOTE: ^^^ semgrep
 
 permissions:
