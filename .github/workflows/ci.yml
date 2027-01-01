@@ -24,6 +24,12 @@ on:
         description: Semgrep config to use
         required: false
         default: auto
+
+      semgrep_ci_cli_options:
+        type: string
+        description: semgrep scan --help
+        required: false
+        default: --verbose
       # NOTE: ^^^ semgrep
 
   workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
@@ -55,6 +61,12 @@ on:
         description: Semgrep config to use
         required: false
         default: auto
+
+      semgrep_ci_cli_options:
+        type: string
+        description: semgrep scan --help
+        required: false
+        default: --verbose
       # NOTE: ^^^ semgrep
 
 permissions:
