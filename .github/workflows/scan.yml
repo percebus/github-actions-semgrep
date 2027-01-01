@@ -3,39 +3,12 @@ name: "Re-usable: (pipx run) semgrep scan"
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
     inputs:
-      # github-actions-python/.../setup
-      python-version-file:
-        type: string
-        description: Python version to install
-        required: false
-        default: "" # auto-detect
-
-      python-version:
-        type: string
-        description: Python version to install
-        required: false
-        default: ""
-
-      architecture:
-        type: string
-        description: Architecture to install python
-        required: false
-        default: x64
-      # NOTE: ^^^ github-actions-python/.../setup
-
-      #
       # NOTE: vvv github-actions-pip/.../install-upgrade
       pip_cli_options:
         type: string
         description: Options to pass to the pip command
         required: false
         default: "--verbose"
-
-      upgrade-requirements-file:
-        type: string
-        description: Path to the requirements file
-        required: false
-        default: ./requirements.upgrade.txt
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
@@ -54,39 +27,12 @@ on:
         required: false
 
     inputs:
-      # NOTE: vvv github-actions-python/.../setup
-      python-version-file:
-        type: string
-        description: Python version to install
-        required: false
-        default: "" # auto-detect
-
-      python-version:
-        type: string
-        description: Python version to install
-        required: false
-        default: ""
-
-      architecture:
-        type: string
-        description: Architecture to install python
-        required: false
-        default: x64
-      # NOTE: ^^^ github-actions-python/.../setup
-
-      #
       # NOTE: vvv github-actions-pip/.../install-upgrade
       pip_cli_options:
         type: string
         description: Options to pass to the pip command
         required: false
         default: "--verbose"
-
-      upgrade-requirements-file:
-        type: string
-        description: Path to the requirements file
-        required: false
-        default: ./requirements.upgrade.txt
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
@@ -102,30 +48,11 @@ permissions:
 
 jobs:
   semgrep_scan:
-    name: scan
-    runs-on: ubuntu-latest
-    steps:
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-common/.github/actions/checkout@main
-        with:
-          ssh-private-key: ${{ secrets.ssh-private-key }}
-
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-python/.github/actions/setup@main
-        with:
-          python-version-file: ${{ inputs.python-version-file }}
-          python-version: ${{ inputs.python-version }}
-          architecture: ${{ inputs.architecture }}
-
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pipx/.github/actions/setup@main
-
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main # XXX? is it dangerous to upgrade pip itself?
-        with:
-          pip_cli_options: ${{ inputs.pip_cli_options }}
-          requirements-file: ${{ inputs.upgrade-requirements-file }}
-
-      # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
-      - run: pipx run -- semgrep scan --error --config "${{ inputs.semgrep_config }}" .
-        name: semgrep scan
+    name: pipx run
+    uses: percebus/github-actions-pipx/.github/workflows/run.yml@main
+    secrets:
+      ssh-private-key: ${{ secrets.ssh-private-key }}
+    with:
+      pip_cli_options: ${{ inputs.pip_cli_options }}
+      package: "semgrep==1.190.0"
+      package_cli_options: scan --error --config "${{ inputs.semgrep_config }}" .
