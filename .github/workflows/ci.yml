@@ -12,6 +12,12 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
+      package:
+        type: string
+        description: PyPI entry
+        required: false
+        default: "semgrep==1.190.0"
+
       semgrep_config:
         type: string
         description: Semgrep config to use
@@ -36,6 +42,12 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
+      package:
+        type: string
+        description: PyPI entry
+        required: false
+        default: "semgrep==1.190.0"
+
       semgrep_config:
         type: string
         description: Semgrep config to use
@@ -55,5 +67,5 @@ jobs:
       ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
       pip_cli_options: ${{ inputs.pip_cli_options }}
-      package: "semgrep==1.190.0"
+      package: ${{ inputs.package }}
       package_cli_options: ci --config "${{ inputs.semgrep_config }}"

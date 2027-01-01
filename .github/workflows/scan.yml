@@ -3,6 +3,12 @@ name: "Re-usable: (pipx run) semgrep scan"
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
     inputs:
+      working-directory:
+        type: string
+        description: pwd
+        required: false
+        default: .
+      
       # NOTE: vvv github-actions-pip/.../install-upgrade
       pip_cli_options:
         type: string
@@ -12,11 +18,23 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
+      package:
+        type: string
+        description: PyPI entry
+        required: false
+        default: "semgrep==1.190.0"
+
       semgrep_config:
         type: string
         description: Semgrep config to use
         required: false
         default: auto
+      
+      semgrep_scan_cli_options:
+        type: string
+        description: semgrep scan --help
+        required: false
+        default: --error
       # NOTE: ^^^ semgrep
 
   workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
@@ -27,6 +45,12 @@ on:
         required: false
 
     inputs:
+      working-directory:
+        type: string
+        description: pwd
+        required: false
+        default: .
+
       # NOTE: vvv github-actions-pip/.../install-upgrade
       pip_cli_options:
         type: string
@@ -36,11 +60,23 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
+      package:
+        type: string
+        description: PyPI entry
+        required: false
+        default: "semgrep==1.190.0"
+
       semgrep_config:
         type: string
         description: Semgrep config to use
         required: false
         default: auto
+      
+      semgrep_scan_cli_options:
+        type: string
+        description: semgrep scan --help
+        required: false
+        default: --error
       # NOTE: ^^^ semgrep
 
 permissions:
@@ -55,5 +91,5 @@ jobs:
       ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
       pip_cli_options: ${{ inputs.pip_cli_options }}
-      package: "semgrep==1.190.0"
-      package_cli_options: scan --error --config "${{ inputs.semgrep_config }}" .
+      package: ${{ inputs.package }}
+      package_cli_options: scan ${{ inputs.semgrep_scan_cli_options }} --config "${{ inputs.semgrep_config }}" ${{ inputs.working-directory }}
