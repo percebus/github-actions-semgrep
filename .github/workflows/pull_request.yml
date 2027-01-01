@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  github-actions-pipx:
+  github-actions-semgrep:
     uses: ./.github/workflows/dependency-review.yml
     name: github-actions-semgrep
     permissions:
