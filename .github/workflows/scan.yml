@@ -18,12 +18,13 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
-      package:
+      semgrep-version:
         type: string
         description: PyPI entry
         required: false
-        # TODO? Pin version?
-        default: "semgrep"
+        default: ""
+        # default: "<=2.0"
+        # default: "==1.190.0"
 
       semgrep_config:
         type: string
@@ -61,12 +62,13 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       # NOTE: vvv semgrep
-      package:
+      semgrep-version:
         type: string
         description: PyPI entry
         required: false
-        # TODO? Pin version?
-        default: "semgrep"
+        default: ""
+        # default: "<=2.0"
+        # default: "==1.190.0"
 
       semgrep_config:
         type: string
@@ -93,5 +95,5 @@ jobs:
       ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
       pip_cli_options: ${{ inputs.pip_cli_options }}
-      package: ${{ inputs.package }}
+      package: "semgrep${{ inputs.semgrep-version }}"
       package_cli_options: scan ${{ inputs.semgrep_scan_cli_options }} --config "${{ inputs.semgrep_config }}" ${{ inputs.working-directory }}
