@@ -51,4 +51,4 @@ jobs:
     name: "config: '${{ matrix.config }}'"
     uses: ./.github/workflows/scan.yml
     with:
-      semgrep_config: ${{ matrix.config }}
+      semgrep-config: ${{ matrix.config }}

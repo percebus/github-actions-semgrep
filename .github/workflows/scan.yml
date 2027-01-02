@@ -20,13 +20,13 @@ on:
       # NOTE: vvv semgrep
       semgrep-version:
         type: string
-        description: PyPI entry
+        description: semgrep --version
         required: false
         default: ""
         # default: "<=2.0"
         # default: "==1.190.0"
 
-      semgrep_config:
+      semgrep-config:
         type: string
         description: Semgrep config to use
         required: false
@@ -64,13 +64,13 @@ on:
       # NOTE: vvv semgrep
       semgrep-version:
         type: string
-        description: PyPI entry
+        description: semgrep --version
         required: false
         default: ""
         # default: "<=2.0"
         # default: "==1.190.0"
 
-      semgrep_config:
+      semgrep-config:
         type: string
         description: Semgrep config to use
         required: false
@@ -96,4 +96,4 @@ jobs:
     with:
       pip_cli_options: ${{ inputs.pip_cli_options }}
       package: "semgrep${{ inputs.semgrep-version }}"
-      package_cli_options: scan ${{ inputs.semgrep_scan_cli_options }} --config "${{ inputs.semgrep_config }}" ${{ inputs.working-directory }}
+      package_cli_options: scan ${{ inputs.semgrep_scan_cli_options }} --config "${{ inputs.semgrep-config }}" ${{ inputs.working-directory }}

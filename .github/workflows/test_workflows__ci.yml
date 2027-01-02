@@ -47,4 +47,4 @@ jobs:
     name: "config: '${{ matrix.config }}'"
     uses: ./.github/workflows/ci.yml
     with:
-      semgrep_config: ${{ matrix.config }}
+      semgrep-config: ${{ matrix.config }}

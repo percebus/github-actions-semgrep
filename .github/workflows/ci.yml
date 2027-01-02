@@ -20,7 +20,7 @@ on:
         # default: "<=2.0"
         # default: "==1.190.0"
 
-      semgrep_config:
+      semgrep-config:
         type: string
         description: Semgrep config to use
         required: false
@@ -58,7 +58,7 @@ on:
         # default: "<=2.0"
         # default: "==1.190.0"
 
-      semgrep_config:
+      semgrep-config:
         type: string
         description: Semgrep config to use
         required: false
@@ -84,4 +84,4 @@ jobs:
     with:
       pip_cli_options: ${{ inputs.pip_cli_options }}
       package: "semgrep${{ inputs.semgrep-version }}"
-      package_cli_options: ci ${{ inputs.semgrep_ci_cli_options }} --config "${{ inputs.semgrep_config }}"
+      package_cli_options: ci ${{ inputs.semgrep_ci_cli_options }} --config "${{ inputs.semgrep-config }}"
